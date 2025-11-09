@@ -4,13 +4,13 @@ import { Button } from '@/components/ui/button';
 const Resume = () => {
   const handleViewResume = () => {
     // In a real app, this would open the resume PDF in a new tab
-    window.open('/resume.pdf', '_blank');
+    window.open('public/@shaikzahidhussain.cv.pdf', '_blank');
   };
 
   const handleDownloadResume = () => {
     // In a real app, this would trigger a download
     const link = document.createElement('a');
-    link.href = '/resume.pdf';
+    link.href = 'public/@shaikzahidhussain.cv.pdf';
     link.download = 'Shaik_Zahid_Hussain_Resume.pdf';
     link.click();
   };
@@ -26,8 +26,7 @@ const Resume = () => {
             </h2>
             <div className="w-24 h-1 bg-gradient-primary mx-auto rounded-full"></div>
             <p className="text-xl text-muted-foreground mt-6 max-w-2xl mx-auto">
-              Download my comprehensive resume to learn more about my skills, experience, 
-              and academic background.
+      
             </p>
           </div>
 
@@ -42,15 +41,6 @@ const Resume = () => {
               {/* Resume Info */}
               <div className="text-center">
                 <h3 className="text-3xl font-bold mb-4">Shaik Zahid Hussain</h3>
-                <p className="text-xl text-primary font-semibold mb-6">
-                  Frontend Developer & Python Specialist
-                </p>
-                <div className="text-muted-foreground space-y-2">
-                  <p>• Comprehensive overview of technical skills and projects</p>
-                  <p>• Detailed work experience and internship achievements</p>
-                  <p>• Academic background and certifications</p>
-                  <p>• Contact information and professional links</p>
-                </div>
               </div>
 
               {/* Action Buttons */}

@@ -1,75 +1,90 @@
-import { Code, Database, Globe } from 'lucide-react';
+import { User, Calendar, MapPin, Trophy, Brain, HeartHandshake, Lightbulb, Gamepad2, Sparkles } from 'lucide-react';
 
 const About = () => {
-  const skills = [
-    {
-      icon: Globe,
-      title: 'Web Development',
-      description: 'Crafting responsive and interactive web applications using modern frameworks',
-    },
-    {
-      icon: Database,
-      title: 'Data Engineering',
-      description: 'Building robust data pipelines and analytics solutions for insights',
-    },
-    {
-      icon: Code,
-      title: 'Python Programming',
-      description: 'Developing efficient automation tools and data processing solutions',
-    },
+  const qualities = [
+    { icon: Sparkles, title: 'Creative' },
+    { icon: Trophy, title: 'Winner' },
+    { icon: Brain, title: 'Smart' },
+    { icon: HeartHandshake, title: 'Helper' },
+    { icon: Lightbulb, title: 'Intelligent' },
+    { icon: Gamepad2, title: 'Gamer' },
   ];
 
   return (
-    <section id="about" className="py-20 relative">
+    <section id="about" className="py-20 bg-white">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16 animate-fade-in">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              About <span className="gradient-text">Me</span>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              About Me
             </h2>
-            <div className="w-24 h-1 bg-gradient-primary mx-auto rounded-full"></div>
+            <div className="w-20 h-1 bg-blue-600 mx-auto rounded-full"></div>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
             {/* About Text */}
-            <div className="animate-fade-in">
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                I am a fresh graduate with a Bachelor of Technology in Computer Science Engineering, and a keen interest in Frontend Development and Python programming. Having a good foundation in new web technologies and data engineering, I enjoy building responsive and easy-to-use web applications and in creating Python-based solutions for data automation and analysis.
-              </p>
-              
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                Throughout my academic career, I created several personal and academic projects using React.js, HTML/CSS, and JavaScript, and used Python for backend development and data analysis. I am specially interested in the convergence of frontend development and data science, which brings design, functionality, and insights together.
-              </p>
+            <div>
+              <div className="mb-8">
+                <h3 className="text-2xl font-bold text-gray-900 mb-6">
+                  Welcome to my portfolio!
+                </h3>
+                <p className="text-lg text-gray-700 leading-relaxed mb-6">
+                  I am a passionate <span className="font-semibold text-blue-600">AI Engineer</span>, dedicated to building robust software solutions and extracting meaningful insights from complex data. My goal is to leverage my technical skills to make an impactful difference. Eager to contribute to a dynamic team that values innovation and data-driven problem-solving.
+                </p>
+              </div>
 
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                As a new graduate, I have a curious mind, a quick learning capacity, and a genuine passion to use coding to solve real-world problems. I am always exploring new technologies, working on open-source projects, and tackling challenges that challenge me creatively and technically.
-              </p>
-
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                I'm interested in opportunities to develop as a developer, learn alongside experienced teams, and help build meaningful digital solutions.
-              </p>
-            </div>
-
-            {/* Skills Grid */}
-            <div className="grid gap-6">
-              {skills.map((skill, index) => (
-                <div
-                  key={skill.title}
-                  className="glass p-6 rounded-2xl hover-lift hover-glow card-shadow animate-fade-in"
-                  style={{ animationDelay: `${index * 0.1}s` }}
-                >
-                  <div className="flex items-start space-x-4">
-                    <div className="bg-gradient-primary p-3 rounded-xl">
-                      <skill.icon className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold mb-2">{skill.title}</h3>
-                      <p className="text-muted-foreground">{skill.description}</p>
-                    </div>
+              {/* Personal Info */}
+              <div className="space-y-4">
+                <div className="flex items-center space-x-3">
+                  <User className="w-5 h-5 text-blue-600" />
+                  <div>
+                    <span className="text-sm text-gray-500">Name</span>
+                    <p className="font-semibold text-gray-900">Shaik Zahid Hussain</p>
                   </div>
                 </div>
-              ))}
+                <div className="flex items-center space-x-3">
+                  <Calendar className="w-5 h-5 text-blue-600" />
+                  <div>
+                    <span className="text-sm text-gray-500">Age</span>
+                    <p className="font-semibold text-gray-900">23 Years</p>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <MapPin className="w-5 h-5 text-blue-600" />
+                  <div>
+                    <span className="text-sm text-gray-500">Hometown</span>
+                    <p className="font-semibold text-gray-900"> Andhra Pradesh , India</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Qualities Grid */}
+            <div>
+              <div className="mb-8">
+                <h3 className="text-2xl font-bold text-gray-900 mb-6">
+                  My Qualities
+                </h3>
+              </div>
+              
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+                {qualities.map((quality, index) => (
+                  <div
+                    key={quality.title}
+                    className="bg-gray-50 p-6 rounded-lg text-center hover:bg-gray-100 transition-colors duration-300"
+                  >
+                    <div className="flex flex-col items-center space-y-3">
+                      <div className="bg-blue-600 p-4 rounded-full">
+                        <quality.icon className="w-6 h-6 text-white" />
+                      </div>
+                      <h4 className="text-lg font-semibold text-gray-900">
+                        {quality.title}
+                      </h4>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

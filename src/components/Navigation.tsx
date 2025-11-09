@@ -18,11 +18,11 @@ const Navigation = () => {
   const navItems = [
     { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
+    { label: 'Skills', href: '#skills' },
     { label: 'Education', href: '#education' },
     { label: 'Experience', href: '#experience' },
     { label: 'Projects', href: '#projects' },
     { label: 'Certifications', href: '#certifications' },
-    { label: 'Resume', href: '#resume' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -37,13 +37,15 @@ const Navigation = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-smooth ${
-        isScrolled ? 'glass card-shadow' : 'bg-transparent'
+        isScrolled ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-blue-100' : 'bg-blue-600/90 backdrop-blur-md'
       }`}
     >
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <div className="text-xl font-bold gradient-text">
+          <div className={`text-xl font-bold transition-colors ${
+            isScrolled ? 'text-blue-600' : 'text-white'
+          }`}>
             Zahid Hussain
           </div>
 
@@ -53,7 +55,9 @@ const Navigation = () => {
               <button
                 key={item.label}
                 onClick={() => scrollToSection(item.href)}
-                className="text-muted-foreground hover:text-primary transition-smooth hover:scale-105"
+                className={`transition-smooth hover:scale-105 ${
+                  isScrolled ? 'text-gray-600 hover:text-blue-600' : 'text-white/90 hover:text-white'
+                }`}
               >
                 {item.label}
               </button>
@@ -64,7 +68,9 @@ const Navigation = () => {
           <Button
             variant="ghost"
             size="sm"
-            className="md:hidden"
+            className={`md:hidden ${
+              isScrolled ? 'text-gray-600 hover:text-blue-600' : 'text-white hover:text-white'
+            }`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -73,13 +79,13 @@ const Navigation = () => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 glass rounded-lg p-4 animate-fade-in">
+          <div className="md:hidden mt-4 bg-white/95 backdrop-blur-md rounded-lg p-4 animate-fade-in shadow-lg border border-blue-100">
             <div className="flex flex-col space-y-3">
               {navItems.map((item) => (
                 <button
                   key={item.label}
                   onClick={() => scrollToSection(item.href)}
-                  className="text-left text-muted-foreground hover:text-primary transition-smooth py-2"
+                  className="text-left text-gray-600 hover:text-blue-600 transition-smooth py-2"
                 >
                   {item.label}
                 </button>
