@@ -11,7 +11,7 @@ const About = () => {
   ];
 
   return (
-    <section id="about" className="py-20 bg-white">
+    <section id="about" className="py-20" style={{backgroundColor: '#e0f2fe'}}>
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
@@ -30,7 +30,7 @@ const About = () => {
                   Welcome to my portfolio!
                 </h3>
                 <p className="text-lg text-gray-700 leading-relaxed mb-6">
-                  I am a passionate <span className="font-semibold text-blue-600">AI Engineer</span>, dedicated to building robust software solutions and extracting meaningful insights from complex data. My goal is to leverage my technical skills to make an impactful difference. Eager to contribute to a dynamic team that values innovation and data-driven problem-solving.
+                  I recently completed my <span className="font-semibold text-blue-600">B.Tech in Computer Science Engineering</span> and I'm passionate about AI, Machine Learning, and Data Engineering. I enjoy learning and building projects with <span className="font-semibold text-blue-600">Python, PySpark, and SQL</span>, turning complex data into meaningful insights that solve real-world problems.
                 </p>
               </div>
 
@@ -72,7 +72,7 @@ const About = () => {
                 {qualities.map((quality, index) => (
                   <div
                     key={quality.title}
-                    className="bg-gray-50 p-6 rounded-lg text-center hover:bg-gray-100 transition-colors duration-300"
+                    className="bg-gray-50 p-6 rounded-lg text-center hover:bg-gray-100 hover:scale-105 hover:shadow-lg transition-all duration-300"
                   >
                     <div className="flex flex-col items-center space-y-3">
                       <div className="bg-blue-600 p-4 rounded-full">

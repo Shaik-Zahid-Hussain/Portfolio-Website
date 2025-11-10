@@ -28,7 +28,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="py-12 bg-blue-600 border-t border-blue-500">
+    <footer className="py-12 bg-slate-800 border-t border-slate-700">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
           {/* Main Footer Content */}

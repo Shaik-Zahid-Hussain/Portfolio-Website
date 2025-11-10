@@ -1,47 +1,51 @@
-import { Code, GitBranch, LayoutGrid } from 'lucide-react';
+import { Code, GitBranch, LayoutGrid, Brain, BarChart3 } from 'lucide-react';
 
 const Skills = () => {
   const skillCategories = [
     {
-      title: 'Technical Skills',
+      title: 'Programming Languages',
       icon: Code,
       skills: [
-        { name: 'SQL', logo: '/mssql logo.png' },
         { name: 'Python', logo: '/python logo.png' },
-        { name: 'React.js', logo: '/react.png' },
-        { name: 'HTML', logo: '/html logo.png' },
-        { name: 'CSS', logo: '/css.png' },
-        { name: 'JavaScript', logo: '/-js.png' },
-        { name: 'Apache Spark', logo: '/Apache_Spark_logo..png' },
-        { name: 'AWS', logo: '/icons8-aws-logo-96.png' },
-        { name: 'Data Warehouse', logo: '/datawarehouse.png' },
-        { name: 'Hadoop', logo: '/hadoop.png' },
+        { name: 'SQL', logo: '/mssql logo.png' },
+        { name: 'JavaScript', logo: '/-js.png' }
       ]
     },
     {
-      title: 'Development Tools',
+      title: 'Tools/Platforms',
       icon: GitBranch,
       skills: [
         { name: 'Git', logo: '/git.png' },
         { name: 'GitHub', logo: '/github.png' },
-        { name: 'Databricks', logo: '/databricks.png' },
-        { name: 'Microsoft Office Suite', logo: '/ms-office.png' },
+        { name: 'MS Word', logo: '/ms-office.png' },
+        { name: 'MS Excel', logo: '/ms-office.png' },
+        { name: 'Jupyter Notebook', logo: '/jupyter logo.png' },
+        { name: 'VS Code', logo: '/visual-studio-code-seeklogo.png' }
       ]
     },
     {
-      title: 'Development Platforms',
-      icon: LayoutGrid,
+      title: 'Machine Learning',
+      icon: Brain,
       skills: [
-        { name: 'PyCharm', logo: '/pycharm-seeklogo.png' },
-        { name: 'Jupyter Notebook', logo: '/jupyter logo.png' },
-        { name: 'Visual Studio Code', logo: '/visual-studio-code-seeklogo.png' },
-        { name: 'IntelliJ IDEA', logo: '/128px-IntelliJ_IDEA_Icon.svg.png' },
+        { name: 'Regression', logo: '/python logo.png' },
+        { name: 'Classification', logo: '/python logo.png' },
+        { name: 'Model Evaluation', logo: '/python logo.png' }
+      ]
+    },
+    {
+      title: 'Data Analysis & Visualization',
+      icon: BarChart3,
+      skills: [
+        { name: 'NumPy', logo: '/python logo.png' },
+        { name: 'Pandas', logo: '/python logo.png' },
+        { name: 'Matplotlib', logo: '/python logo.png' },
+        { name: 'Seaborn', logo: '/python logo.png' }
       ]
     }
   ];
 
   return (
-    <section id="skills" className="py-20 bg-gray-50">
+    <section id="skills" className="py-20" style={{backgroundColor: '#e0f2fe'}}>
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
@@ -53,7 +57,7 @@ const Skills = () => {
           </div>
 
           {/* Skills Grid */}
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="grid lg:grid-cols-2 xl:grid-cols-4 gap-8">
             {skillCategories.map((category, categoryIndex) => (
               <div
                 key={categoryIndex}
@@ -74,7 +78,7 @@ const Skills = () => {
                   {category.skills.map((skill, skillIndex) => (
                     <div
                       key={skillIndex}
-                      className="bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition-colors duration-300 text-center"
+                      className="bg-gray-50 p-4 rounded-lg hover:bg-gray-100 hover:scale-105 transition-all duration-300 text-center"
                     >
                       <div className="flex flex-col items-center space-y-3">
                         <div className="w-12 h-12 flex items-center justify-center bg-white rounded-lg shadow-sm">

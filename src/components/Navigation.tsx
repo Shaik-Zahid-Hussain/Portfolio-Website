@@ -37,15 +37,13 @@ const Navigation = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-smooth ${
-        isScrolled ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-blue-100' : 'bg-blue-600/90 backdrop-blur-md'
+        isScrolled ? 'bg-slate-800/95 backdrop-blur-md shadow-lg border-b border-slate-600' : 'bg-slate-800/90 backdrop-blur-md'
       }`}
     >
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <div className={`text-xl font-bold transition-colors ${
-            isScrolled ? 'text-blue-600' : 'text-white'
-          }`}>
+          <div className="text-xl font-bold text-white">
             Zahid Hussain
           </div>
 
@@ -55,9 +53,7 @@ const Navigation = () => {
               <button
                 key={item.label}
                 onClick={() => scrollToSection(item.href)}
-                className={`transition-smooth hover:scale-105 ${
-                  isScrolled ? 'text-gray-600 hover:text-blue-600' : 'text-white/90 hover:text-white'
-                }`}
+                className="text-gray-300 hover:text-blue-400 transition-smooth hover:scale-105"
               >
                 {item.label}
               </button>
@@ -68,9 +64,7 @@ const Navigation = () => {
           <Button
             variant="ghost"
             size="sm"
-            className={`md:hidden ${
-              isScrolled ? 'text-gray-600 hover:text-blue-600' : 'text-white hover:text-white'
-            }`}
+            className="md:hidden text-gray-300 hover:text-blue-400"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}

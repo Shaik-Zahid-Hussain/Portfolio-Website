@@ -11,7 +11,7 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center bg-white">
+    <section id="home" className="min-h-screen flex items-center justify-center bg-slate-800">
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto text-center">
           {/* Profile Image */}
@@ -28,13 +28,17 @@ const Hero = () => {
 
           {/* Main Content */}
           <div className="mb-12">
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
               Shaik Zahid Hussain
             </h1>
             
-            <h2 className="text-xl md:text-2xl text-blue-600 font-semibold mb-6">
+            <h2 className="text-xl md:text-2xl text-blue-400 font-semibold mb-2">
               AI & ML Engineer
             </h2>
+            
+            <p className="text-lg text-gray-300 mb-6">
+              AI & ML Engineer passionate about turning data into real-world insights using Python and Spark.
+            </p>
             
 
           </div>
@@ -44,7 +48,7 @@ const Hero = () => {
             <Button
               size="lg"
               onClick={handleDownloadResume}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg font-medium"
+              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg font-medium hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
               <Download className="mr-2" size={20} />
               Download Resume

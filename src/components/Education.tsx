@@ -10,29 +10,11 @@ const Education = () => {
       grade: '8.5/10',
       gradeLabel: 'CGPA',
       location: 'Anantapur'
-    },
-    {
-      degree: 'Intermediate (XII)',
-      field: 'Science',
-      institution: 'Penchal Reddy High School',
-      year: '2021',
-      grade: '82%',
-      gradeLabel: 'Percentage',
-      location: 'Kadapa, Rayachoti'
-    },
-    {
-      degree: 'Secondary School Certificate (X)',
-      field: 'General',
-      institution: 'Sri Raju High School',
-      year: '2019',
-      grade: '7.3/10',
-      gradeLabel: 'CGPA',
-      location: 'Kadapa, Rayachoti'
     }
   ];
 
   return (
-    <section id="education" className="py-20 bg-white">
+    <section id="education" className="py-20" style={{backgroundColor: '#e0f2fe'}}>
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto">
           {/* Section Header */}
@@ -48,7 +30,7 @@ const Education = () => {
             {educationData.map((edu, index) => (
               <div
                 key={index}
-                className="bg-gray-50 rounded-lg shadow-md p-8 hover:shadow-lg transition-shadow duration-300"
+                className="bg-gray-50 rounded-lg shadow-md p-8 hover:shadow-lg hover:scale-105 transition-all duration-300"
               >
                 <div className="flex flex-col md:flex-row md:items-start space-y-6 md:space-y-0 md:space-x-8">
                   {/* Icon and Year */}

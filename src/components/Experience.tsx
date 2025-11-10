@@ -21,7 +21,7 @@ const Experience = () => {
   ];
 
   return (
-    <section id="experience" className="py-20 relative overflow-hidden">
+    <section id="experience" className="py-20 relative overflow-hidden" style={{backgroundColor: '#e0f2fe'}}>
 
       
       <div className="container mx-auto px-6 relative z-10">
@@ -48,7 +48,7 @@ const Experience = () => {
                 <div className="relative">
 
                   
-                  <div className="glass p-10 rounded-[2rem] shadow-2xl hover:shadow-purple-500/20 hover:-translate-y-2 transition-all duration-500 relative overflow-hidden border border-white/20">
+                  <div className="glass p-10 rounded-[2rem] shadow-2xl hover:shadow-purple-500/20 hover:-translate-y-2 hover:scale-105 transition-all duration-500 relative overflow-hidden border border-white/20">
 
                     
                     <div className="flex flex-col lg:flex-row lg:items-start space-y-8 lg:space-y-0 lg:space-x-10 relative z-10">

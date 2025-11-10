@@ -59,7 +59,7 @@ const Certifications = () => {
   ];
 
   return (
-    <section id="certifications" className="py-20 bg-gradient-accent">
+    <section id="certifications" className="py-20" style={{backgroundColor: '#e0f2fe'}}>
       <div className="container mx-auto px-6">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
@@ -75,7 +75,7 @@ const Certifications = () => {
             {certifications.map((cert, index) => (
               <div
                 key={index}
-                className="glass rounded-lg card-shadow hover-lift animate-fade-in overflow-hidden group"
+                className="glass rounded-lg card-shadow hover-lift animate-fade-in overflow-hidden group hover:scale-105 hover:shadow-xl transition-all duration-300"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <div className="overflow-hidden">

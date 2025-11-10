@@ -127,9 +127,9 @@
   }
 
   body {
-    background: linear-gradient(135deg, hsl(217 91% 60% / 0.08), hsl(142 76% 36% / 0.05), hsl(0 0% 100%)) !important;
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
     min-height: 100vh;
-    @apply text-foreground;
     scroll-behavior: smooth;
   }
 }

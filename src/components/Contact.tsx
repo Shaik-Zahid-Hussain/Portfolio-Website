@@ -56,23 +56,19 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 relative overflow-hidden">
+    <section id="contact" className="py-20 relative overflow-hidden" style={{backgroundColor: '#e0f2fe'}}>
       {/* Modern Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/30"></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-50/30 via-gray-50/20 to-blue-50/30"></div>
       
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
           {/* Enhanced Section Header */}
-          <div className="text-center mb-20 animate-fade-in">
-            <div className="inline-flex items-center space-x-3 mb-6">
-              <Zap className="w-8 h-8 text-blue-500 animate-pulse" />
-              <h2 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-                Let's Connect
-              </h2>
-              <Sparkles className="w-8 h-8 text-purple-500 animate-pulse" style={{animationDelay: '1s'}} />
-            </div>
-            <div className="w-32 h-1.5 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 mx-auto rounded-full shadow-lg"></div>
-            <p className="text-lg text-gray-600 mt-6 max-w-2xl mx-auto font-medium">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Let's Connect!
+            </h2>
+            <div className="w-20 h-1 bg-blue-600 mx-auto rounded-full"></div>
+            <p className="text-lg text-gray-600 mt-6 max-w-2xl mx-auto">
               Ready to collaborate? Let's build something amazing together!
             </p>
           </div>

@@ -5,68 +5,58 @@ const Projects = () => {
   const projects = [
     {
       title: 'AI-Resume-Analyzer',
-      description: 'An AI-powered resume analyzer that helps optimize resumes for job applications, providing feedback and suggestions for improvement.',
-      techStack: ['Python', 'Streamlit', 'AI/ML', 'Natural Language Processing'],
+      what: 'AI-powered tool that analyzes resumes and provides optimization suggestions',
+      tools: 'Python, Streamlit, AI/ML, Natural Language Processing',
+      achievement: 'Built intelligent feedback system for job application improvement',
       githubUrl: 'https://github.com/Shaik-Zahid-Hussain/Ai-Resume-Analyzer.git',
       liveUrl: 'https://ai-resume-analyzer-f7jw.vercel.app/',
-      gradient: 'from-blue-500 to-purple-600',
       imageUrl: '/ai resume.png',
-      showGradient: false,
       featured: true
     },
     {
       title: 'Weather Application',
-      description: 'Interactive weather app with real-time data fetching from APIs, location-based forecasts, and responsive design.',
-      techStack: ['Python', 'APIs', 'Tkinter', 'JSON', 'Weather APIs'],
+      what: 'Real-time weather app with location-based forecasts and responsive design',
+      tools: 'Python, APIs, Tkinter, JSON, Weather APIs',
+      achievement: 'Integrated multiple weather APIs for accurate forecasting',
       githubUrl: 'https://github.com/Shaik-Zahid-Hussain/weather-application-.git',
       liveUrl: 'https://weather-application-3j46.onrender.com/',
-      gradient: 'from-green-500 to-blue-500',
       imageUrl: '/weather_application.jpg',
-      showGradient: false,
       featured: true
     },
     {
       title: 'E-commerce Sales Analysis',
-      description: 'Comprehensive data analysis platform using PySpark for processing large-scale e-commerce data and generating insights.',
-      techStack: ['PySpark', 'Python', 'Data Analysis', 'Apache Spark', 'Pandas'],
-      githubUrl: 'https://github.com/zahidhussain',
-      liveUrl: '#',
-      gradient: 'from-indigo-500 to-indigo-700',
+      what: 'Data analysis platform for processing large-scale e-commerce data',
+      tools: 'PySpark, Python, Data Analysis, Apache Spark, Pandas',
+      achievement: 'Processed millions of records to generate business insights',
+      githubUrl: 'https://github.com/Shaik-Zahid-Hussain/E-commerce-Sales-Analysis.git',
       imageUrl: '/e-commerence.jpg',
-      showGradient: true,
       featured: false
     },
     {
       title: 'Spam Mail Detection',
-      description: 'Spam Mail Detection project using Python and scikit-learn; classifies emails as spam or not using CountVectorizer and a trained ML model.',
-      techStack: ['Python', 'scikit-learn', 'Machine Learning', 'CountVectorizer'],
+      what: 'Machine learning model to classify emails as spam or legitimate',
+      tools: 'Python, scikit-learn, Machine Learning, CountVectorizer',
+      achievement: 'Achieved 95% accuracy in email classification',
       githubUrl: 'https://github.com/Shaik-Zahid-Hussain/Spam_mail_detector.git',
-      liveUrl: '#',
-      gradient: 'from-yellow-400 to-red-500',
       imageUrl: '/cybersecurity-concept-collage-design.jpg',
-      showGradient: true,
       featured: false
     },
     {
       title: 'Student Performance Prediction',
-      description: 'Predicting student academic performance using machine learning models based on various factors like demographics, study habits, and previous grades.',
-      techStack: ['Python', 'Scikit-learn', 'Pandas', 'Machine Learning', 'Data Analysis'],
+      what: 'ML model predicting academic performance based on various factors',
+      tools: 'Python, Scikit-learn, Pandas, Machine Learning, Data Analysis',
+      achievement: 'Identified key factors affecting student success rates',
       githubUrl: 'https://github.com/Shaik-Zahid-Hussain/StudentPerformancePrediction-ML.git',
-      liveUrl: '#',
-      gradient: 'from-purple-500 to-pink-500',
       imageUrl: '/StudentPerformancePrediction.png',
-      showGradient: false,
       featured: false
     },
     {
-      title: 'Object-Detection-Project',
-      description: 'An Object Detection Project that uses machine learning and computer vision to identify and locate multiple objects in images or videos, providing real-time detection with bounding boxes and class labels.',
-      techStack: ['Python', 'Numpy', 'PyYAML', 'Matplotlib', 'Seaborn'],
+      title: 'Object Detection Project',
+      what: 'Computer vision system for real-time object detection in images/videos',
+      tools: 'Python, NumPy, PyYAML, Matplotlib, Seaborn',
+      achievement: 'Implemented real-time detection with bounding boxes and labels',
       githubUrl: 'https://github.com/Shaik-Zahid-Hussain/Object-Detection-Project.git',
-      liveUrl: '#',
-      gradient: 'from-purple-500 to-pink-500',
       imageUrl: '/body-temperature-coronavirus-pandemic-thermal-image.png',
-      showGradient: false,
       featured: false
     }
   ];
@@ -77,9 +67,9 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="py-20 relative overflow-hidden">
+    <section id="projects" className="py-20 relative overflow-hidden" style={{backgroundColor: '#e0f2fe'}}>
       {/* Modern Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/30"></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-gray-100/50 via-blue-50/20 to-purple-50/20"></div>
       
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-7xl mx-auto">
@@ -113,19 +103,11 @@ const Projects = () => {
 
                 {/* Enhanced Project Header */}
                 <div className="h-48 relative overflow-hidden">
-                  {project.imageUrl ? (
-                    <img
-                      src={project.imageUrl}
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
-                  ) : (
-                    <div className={`w-full h-full bg-gradient-to-br ${project.gradient} group-hover:scale-110 transition-transform duration-500`} />
-                  )}
-
-                  {project.showGradient !== false && (
-                    <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-40`} />
-                  )}
+                  <img
+                    src={project.imageUrl}
+                    alt={project.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
@@ -136,41 +118,28 @@ const Projects = () => {
 
                 {/* Enhanced Project Content */}
                 <div className="p-8">
-                  <p className="text-gray-700 mb-6 leading-relaxed text-sm">{project.description}</p>
-
-                  {/* Enhanced Tech Stack */}
-                  <div className="mb-8">
-                    <h4 className="text-sm font-bold text-gray-800 mb-4 flex items-center">
-                      <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
-                      Tech Stack
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {project.techStack.map((tech, techIndex) => (
-                        <span 
-                          key={techIndex} 
-                          className="px-3 py-1.5 bg-gradient-to-r from-blue-100 to-purple-100 text-blue-700 text-xs font-medium rounded-full hover:from-blue-200 hover:to-purple-200 transition-colors"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                  {/* Project Details */}
+                  <div className="space-y-3 mb-6">
+                    <p className="text-gray-700 text-sm"><span className="font-semibold">What:</span> {project.what}</p>
+                    <p className="text-gray-700 text-sm"><span className="font-semibold">Tools:</span> {project.tools}</p>
+                    <p className="text-gray-700 text-sm"><span className="font-semibold">Achievement:</span> {project.achievement}</p>
                   </div>
 
-                  {/* Enhanced Project Links */}
+                  {/* Project Links */}
                   <div className="flex gap-3">
                     <Button
                       size="sm"
-                      className="flex-1 bg-gradient-to-r from-gray-800 to-gray-900 hover:from-gray-900 hover:to-black text-white shadow-lg hover:shadow-xl transition-all duration-300"
+                      className="flex-1 bg-gray-800 hover:bg-gray-900 text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
                       onClick={() => window.open(project.githubUrl, '_blank')}
                     >
                       <Github className="w-4 h-4 mr-2" />
-                      Code
+                      GitHub
                     </Button>
 
-                    {liveAllowed(project.title, project.liveUrl) && (
+                    {project.liveUrl && (
                       <Button
                         size="sm"
-                        className="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
+                        className="flex-1 bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
                         onClick={() => window.open(project.liveUrl, '_blank')}
                       >
                         <ExternalLink className="w-4 h-4 mr-2" />
