@@ -2,7 +2,7 @@
 
 ## Project info
 
-**URL**: https://lovable.dev/projects/c67c6e24-e27f-445e-8fbb-37621b42bf9c
+**URL**: https://shaikzahidhussainportfoliowebpage.netlify.app/
 
 ## How can I edit this code?
 
