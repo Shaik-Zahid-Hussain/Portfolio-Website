@@ -30,7 +30,7 @@ const Education = () => {
             {educationData.map((edu, index) => (
               <div
                 key={index}
-                className="bg-gray-50 rounded-lg shadow-md p-8 hover:shadow-lg hover:scale-105 transition-all duration-300"
+                className="bg-white rounded-lg shadow-md p-8 hover:shadow-lg transition-shadow duration-300"
               >
                 <div className="flex flex-col md:flex-row md:items-start space-y-6 md:space-y-0 md:space-x-8">
                   {/* Icon and Year */}

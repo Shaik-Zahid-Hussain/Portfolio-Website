@@ -63,11 +63,11 @@ const Certifications = () => {
       <div className="container mx-auto px-6">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16 animate-fade-in">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              My <span className="gradient-text">Certifications</span>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              My Certifications
             </h2>
-            <div className="w-24 h-1 bg-gradient-primary mx-auto rounded-full"></div>
+            <div className="w-20 h-1 bg-blue-600 mx-auto rounded-full"></div>
           </div>
 
           {/* Certifications Grid */}
@@ -75,14 +75,13 @@ const Certifications = () => {
             {certifications.map((cert, index) => (
               <div
                 key={index}
-                className="glass rounded-lg card-shadow hover-lift animate-fade-in overflow-hidden group hover:scale-105 hover:shadow-xl transition-all duration-300"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
               >
                 <div className="overflow-hidden">
                   <img
                     src={cert.image}
                     alt={cert.title}
-                    className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-auto object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>
               </div>

@@ -48,18 +48,11 @@ const Hero = () => {
             <Button
               size="lg"
               onClick={handleDownloadResume}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg font-medium hover:scale-105 hover:shadow-xl transition-all duration-300"
+              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg font-medium transition-colors duration-200"
             >
               <Download className="mr-2" size={20} />
               Download Resume
             </Button>
-          </div>
-
-          {/* Scroll Indicator */}
-          <div className="animate-bounce">
-            <div className="w-6 h-10 border-2 border-blue-600 rounded-full mx-auto flex justify-center">
-              <div className="w-1 h-3 bg-blue-600 rounded-full mt-2"></div>
-            </div>
           </div>
         </div>
       </div>
