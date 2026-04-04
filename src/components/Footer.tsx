@@ -1,92 +1,39 @@
-import { Github, Linkedin, Mail, Heart } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { ArrowUp, Mail } from "lucide-react";
 
 const Footer = () => {
-  const socialLinks = [
-    {
-      name: 'GitHub',
-      icon: Github,
-      url: 'https://github.com/Shaik-Zahid-Hussain',
-      color: 'hover:text-white'
-    },
-    {
-      name: 'LinkedIn',
-      icon: Linkedin,
-      url: 'https://www.linkedin.com/in/shaikzahidhussain?original_referer=https://github.com/Shaik-Zahid-Hussain',
-      color: 'hover:text-blue-400'
-    },
-    {
-      name: 'Email',
-      icon: Mail,
-      url: 'mailto:zahidhussain6@gmail.com',
-      color: 'hover:text-green-400'
-    }
-  ];
-
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <footer className="py-12 bg-slate-800 border-t border-slate-700">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
-          {/* Main Footer Content */}
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0">
-            {/* Brand */}
-            <div className="text-center md:text-left">
-              <h3 className="text-2xl font-bold text-white mb-2">
-                Shaik Zahid Hussain
-              </h3>
-
-            </div>
-
-            {/* Social Links */}
-            <div className="flex items-center space-x-4">
-              {socialLinks.map((social) => (
-                <Button
-                  key={social.name}
-                  variant="ghost"
-                  size="sm"
-                  className="p-3 rounded-full hover-lift transition-bounce text-white/80 hover:text-white hover:bg-white/10"
-                  onClick={() => window.open(social.url, '_blank')}
-                >
-                  <social.icon className="w-5 h-5" />
-                  <span className="sr-only">{social.name}</span>
-                </Button>
-              ))}
-            </div>
-
-            {/* Back to Top */}
-            <Button
-              variant="outline"
-              onClick={scrollToTop}
-              className="border-white text-white hover:bg-white hover:text-blue-600 transition-bounce"
-            >
-              Back to Top ↑
-            </Button>
+    <footer className="relative bg-card text-foreground border-t border-border">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+      <div className="container mx-auto px-6 py-12">
+        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="eyebrow">Let's connect</p>
+            <h3 className="mt-3 text-2xl md:text-3xl font-['Space_Grotesk'] font-semibold text-foreground">
+              Open to internships and full stack roles.
+            </h3>
           </div>
-
-          {/* Divider */}
-          <div className="my-8 h-px bg-white/20"></div>
-
-          {/* Bottom Footer */}
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-sm text-white/80">
-            <div className="flex items-center space-x-2">
-              <span>© 2025 Shaik Zahid Hussain. All rights reserved.</span>
-            </div>
-
-            <div className="text-xs">
-              <span></span>
-            </div>
+          <div className="flex items-center gap-3 rounded-full border border-border bg-muted px-4 py-2 text-sm text-foreground font-['Manrope']">
+            <Mail className="h-4 w-4" />
+            <span>Reach out via the contact section</span>
           </div>
+        </div>
 
-          {/* Easter Egg */}
-          <div className="mt-8 text-center">
-            <p className="text-xs text-white/30">
-              
-            </p>
-          </div>
+        <div className="mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-t border-border pt-6">
+          <p className="text-sm text-muted-foreground font-['Manrope']">
+            Crafted with care by <span className="text-foreground font-semibold">Shaik Zahid Hussain</span> � {new Date().getFullYear()}
+          </p>
+          <button
+            onClick={scrollToTop}
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2 text-xs uppercase tracking-[0.35em] text-foreground hover:bg-muted transition"
+            aria-label="Back to top"
+          >
+            Back to top
+            <ArrowUp className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </footer>

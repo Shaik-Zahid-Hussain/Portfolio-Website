@@ -1,57 +1,88 @@
-import { Button } from '@/components/ui/button';
-import { Download } from 'lucide-react';
-const profilePhoto = '/favicon.jpg';
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+
+const profilePhoto = "/favicon.jpg";
+
+const roles = [
+  "Full Stack Developer",
+  "Programmer",
+  "Backend Developer",
+  "Software Developer",
+];
 
 const Hero = () => {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayText, setDisplayText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = roles[roleIndex];
+    const typingSpeed = isDeleting ? 50 : 90;
+    const pauseAfterType = 900;
+
+    const timer = setTimeout(() => {
+      if (!isDeleting) {
+        const nextText = current.slice(0, displayText.length + 1);
+        setDisplayText(nextText);
+        if (nextText === current) {
+          setTimeout(() => setIsDeleting(true), pauseAfterType);
+        }
+      } else {
+        const nextText = current.slice(0, displayText.length - 1);
+        setDisplayText(nextText);
+        if (nextText.length === 0) {
+          setIsDeleting(false);
+          setRoleIndex((prev) => (prev + 1) % roles.length);
+        }
+      }
+    }, typingSpeed);
+
+    return () => clearTimeout(timer);
+  }, [displayText, isDeleting, roleIndex]);
+
   const handleDownloadResume = () => {
-    const link = document.createElement('a');
-    link.href = '/AI Zahid hussain Resume.pdf';
-    link.download = 'AI Zahid hussain Resume.pdf';
+    const link = document.createElement("a");
+    link.href = "/ZahidHussain_SWE1.pdf";
+    link.download = "ZahidHussain_SWE1.pdf";
     link.click();
   };
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center bg-slate-800">
-      <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Profile Image */}
-          <div className="mb-8">
-            <div className="w-48 h-48 mx-auto rounded-full overflow-hidden border-4 border-gray-200 shadow-lg">
-              <img
-                src={profilePhoto}
-                alt="Shaik Zahid Hussain"
-                className="w-full h-full object-cover scale-105"
-                style={{ objectPosition: '50% 20%' }}
-              />
-            </div>
+    <section id="home" className="bg-white text-slate-900">
+      <div className="container mx-auto px-6 md:px-12 pt-28 pb-24">
+        <div className="flex flex-col items-center text-center gap-6">
+          <div className="h-28 w-28 md:h-32 md:w-32 rounded-full border-4 border-slate-200 bg-slate-100 shadow-[0_12px_30px_rgba(15,23,42,0.12)] overflow-hidden">
+            <img
+              src={profilePhoto}
+              alt="Shaik Zahid Hussain"
+              className="h-full w-full object-cover object-[center_20%]"
+            />
           </div>
 
-          {/* Main Content */}
-          <div className="mb-12">
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-              Shaik Zahid Hussain
-            </h1>
-            
-            <h2 className="text-xl md:text-2xl text-blue-400 font-semibold mb-2">
-              AI & ML Engineer
-            </h2>
-            
-            <p className="text-lg text-gray-300 mb-6">
-              AI & ML Engineer passionate about turning data into real-world insights using Python and Spark.
-            </p>
-            
+          <h1 className="text-3xl md:text-5xl font-['Space_Grotesk'] font-semibold tracking-wide text-slate-900">
+            Shaik Zahid Hussain
+          </h1>
+          <p className="text-base md:text-lg text-slate-900 font-semibold">
+            Hi 👋 I'm a
+          </p>
+          <p className="text-2xl md:text-3xl font-['Space_Grotesk'] font-semibold text-amber-500">
+            {displayText}
+            <span className="inline-block w-2 align-middle text-amber-500 animate-pulse">|</span>
+          </p>
 
-          </div>
-
-          {/* CTA Button */}
-          <div className="mb-16">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <Button
-              size="lg"
               onClick={handleDownloadResume}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg font-medium transition-colors duration-200"
+              className="h-11 rounded-full bg-[#2f6fed] text-white px-6 font-semibold hover:brightness-95"
             >
-              <Download className="mr-2" size={20} />
               Download Resume
+            </Button>
+            <Button
+              onClick={() => window.open("https://linkedin.com/in/shaik-zahidhussain", "_blank")}
+              variant="outline"
+              className="h-11 rounded-full border-slate-300 text-slate-900 px-6 font-semibold hover:bg-slate-100"
+            >
+              Hire me
             </Button>
           </div>
         </div>

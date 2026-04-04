@@ -1,72 +1,76 @@
-import { GraduationCap, Calendar, Award, MapPin } from 'lucide-react';
+import { GraduationCap } from "lucide-react";
 
 const Education = () => {
   const educationData = [
     {
-      degree: 'Bachelor of Technology',
-      field: 'Computer Science Engineering',
-      institution: 'JNTU Anantapur',
-      year: '2025',
-      grade: '8.5/10',
-      gradeLabel: 'CGPA',
-      location: 'Anantapur'
-    }
+      title: "B.Tech",
+      institution: "Jawaharlal Nehru Technological University Anantapur, Andhra Pradesh, India",
+      field: "Computer Science and Engineering",
+      year: "2021-2026",
+    },
+    {
+      title: "Intermediate",
+      institution: "Penchal Reddy High School Rayachoty, Andhra Pradesh, India",
+      field: "MPC",
+      year: "2019-2020",
+    },
+    {
+      title: "Secondary Education",
+      institution: "Sri Raju High School Rayachoty, Andhra Pradesh, India",
+      field: "",
+      year: "2018-2019",
+    },
   ];
 
   return (
-    <section id="education" className="py-20" style={{backgroundColor: '#e0f2fe'}}>
-      <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Education
-            </h2>
-            <div className="w-20 h-1 bg-blue-600 mx-auto rounded-full"></div>
-          </div>
+    <section id="education" className="section-padding bg-[#f2f2f2]">
+      <div className="container mx-auto max-w-6xl">
+        <div className="text-center mb-14">
+          <p className="text-sm uppercase tracking-[0.35em] text-teal-700 font-semibold">Education Details</p>
+          <div className="mt-3 h-px w-48 bg-teal-200 mx-auto" />
+        </div>
 
-          {/* Education Cards */}
-          <div className="space-y-8">
-            {educationData.map((edu, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-lg shadow-md p-8 hover:shadow-lg transition-shadow duration-300"
-              >
-                <div className="flex flex-col md:flex-row md:items-start space-y-6 md:space-y-0 md:space-x-8">
-                  {/* Icon and Year */}
-                  <div className="md:shrink-0">
-                    <div className="bg-blue-600 p-4 rounded-lg w-fit mx-auto md:mx-0">
-                      <GraduationCap className="w-8 h-8 text-white" />
-                    </div>
-                    <div className="mt-4 text-center md:text-left">
-                      <div className="flex items-center justify-center md:justify-start space-x-2 text-gray-600 mb-2">
-                        <Calendar className="w-4 h-4" />
-                        <span className="text-sm font-medium">{edu.year}</span>
+        <div className="relative">
+          <div className="absolute left-1/2 top-0 h-full w-[3px] -translate-x-1/2 bg-slate-900/80 z-0" />
+
+          <div className="space-y-14 relative z-10">
+            {educationData.map((edu, index) => {
+              const isLeft = index % 2 === 0;
+              const pointerClass = isLeft
+                ? "before:content-[''] before:absolute before:top-8 before:-right-3 before:border-y-[10px] before:border-y-transparent before:border-l-[12px] before:border-l-white"
+                : "before:content-[''] before:absolute before:top-8 before:-left-3 before:border-y-[10px] before:border-y-transparent before:border-r-[12px] before:border-r-white";
+              return (
+                <div key={edu.title} className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6">
+                  <div className="order-2 md:order-1 md:pr-12">
+                    {isLeft && (
+                      <div className={`relative bg-white border border-slate-200 rounded-xl shadow-[0_12px_24px_rgba(0,0,0,0.08)] p-6 max-w-[460px] ml-auto ${pointerClass}`}>
+                        <h3 className="text-lg font-semibold text-teal-700">{edu.title}</h3>
+                        <p className="mt-1 text-sm text-slate-600">{edu.institution}</p>
+                        {edu.field && <p className="mt-3 text-sm text-slate-900 font-medium">{edu.field}</p>}
                       </div>
-                      <div className="flex items-center justify-center md:justify-start space-x-2 text-gray-600">
-                        <MapPin className="w-4 h-4" />
-                        <span className="text-sm">{edu.location}</span>
-                      </div>
-                    </div>
+                    )}
                   </div>
 
-                  {/* Education Details */}
-                  <div className="flex-1">
-                    <div className="mb-4">
-                      <h3 className="text-2xl font-bold text-gray-900 mb-2">{edu.degree}</h3>
-                      <p className="text-xl text-blue-600 font-semibold mb-2">{edu.field}</p>
-                      <p className="text-lg text-gray-700">{edu.institution}</p>
+                  <div className="order-1 md:order-2 flex items-center gap-4 justify-center">
+                    {isLeft && <span className="text-xs font-semibold text-slate-700 tracking-wide">{edu.year}</span>}
+                    <div className="h-14 w-14 rounded-full bg-teal-600 border-4 border-white shadow-[0_8px_18px_rgba(0,0,0,0.12)] flex items-center justify-center">
+                      <GraduationCap className="h-6 w-6 text-white" />
                     </div>
+                    {!isLeft && <span className="text-xs font-semibold text-slate-700 tracking-wide">{edu.year}</span>}
+                  </div>
 
-                    {/* Grade */}
-                    <div className="inline-flex items-center space-x-2 bg-blue-100 px-4 py-2 rounded-full">
-                      <Award className="w-4 h-4 text-blue-600" />
-                      <span className="text-blue-800 font-semibold">{edu.gradeLabel}: {edu.grade}</span>
-                    </div>
+                  <div className="order-3 md:order-3 md:pl-12">
+                    {!isLeft && (
+                      <div className={`relative bg-white border border-slate-200 rounded-xl shadow-[0_12px_24px_rgba(0,0,0,0.08)] p-6 max-w-[460px] mr-auto ${pointerClass}`}>
+                        <h3 className="text-lg font-semibold text-teal-700">{edu.title}</h3>
+                        <p className="mt-1 text-sm text-slate-600">{edu.institution}</p>
+                        {edu.field && <p className="mt-3 text-sm text-slate-900 font-medium">{edu.field}</p>}
+                      </div>
+                    )}
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

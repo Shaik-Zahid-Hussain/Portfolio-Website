@@ -1,129 +1,72 @@
-import React from 'react';
+import { Briefcase } from "lucide-react";
 
 const Experience = () => {
   const experiences = [
     {
-      title: 'Python Developer Intern',
-      company: 'Motion Cut',
-      duration: 'September 2023 - October 2023',
-      type: 'Remote Internship',
-      location: 'Remote',
-      achievements: [
-        'Developed and deployed a real-time weather application using Python Flask framework',
-        'Integrated OpenWeather API for live weather data processing and visualization',
-        'Implemented data cleaning and analysis workflows for weather pattern insights',
-        'Created automated scripts for data extraction and report generation',
-        'Built responsive web interfaces using HTML, CSS, and JavaScript'
-      ],
-      skills: ['Python', 'Flask', 'OpenWeather API', 'HTML/CSS', 'JavaScript', 'Data Analysis'],
-      impact: 'Successfully delivered production-ready weather application with 99% uptime'
+      title: "Python Developer",
+      company: "Motion Cut, Remote",
+      year: "2023",
+      description:
+        "Built a Python data pipeline to fetch, parse, and clean real-time weather data from the OpenWeatherMap REST API, processing 1,000+ API calls per run and automating what was previously a manual workflow, cutting effort by about 80%. Designed a fault-tolerant JSON-to-dataset transformation layer with modular error handling and debugging logic, integrating output into a live weather application serving real-time updates with under 2s average response latency.",
     },
     {
-      title: 'Machine Learning Intern',
-      company: 'Bharat Intern',
-      duration: 'August 2023 - September 2023',
-      type: 'Virtual Internship',
-      location: 'Remote',
-      achievements: [
-        'Developed machine learning models for predictive analytics and classification tasks',
-        'Implemented spam email detection system achieving 95% accuracy using NLP techniques',
-        'Built student performance prediction model using regression and classification algorithms',
-        'Performed feature engineering and model optimization for improved performance',
-        'Created data visualizations and insights reports for stakeholder presentations'
-      ],
-      skills: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Machine Learning', 'Data Visualization'],
-      impact: 'Achieved 95% model accuracy in spam detection and performance prediction systems'
+      title: "Software Developer Intern",
+      company: "Renu Sharma Foundation",
+      year: "2025",
+      description:
+        "Developed and shipped 10+ responsive UI modules in HTML5, CSS3, and JavaScript following Agile sprint cycles, achieving cross-device compatibility with zero post-release regressions. Refactored the component library to eliminate redundant styling code, reducing CSS duplication by about 30% and improving delivery speed across multiple sprint cycles while collaborating with the design team in review and QA.",
     },
-    {
-      title: 'Frontend Developer Intern',
-      company: 'RenuSharma Foundation',
-      duration: 'July 2023 - August 2023',
-      type: 'Remote Internship',
-      location: 'Remote',
-      achievements: [
-        'Developed responsive web applications using modern frontend technologies',
-        'Collaborated with design team to implement user-friendly interfaces',
-        'Optimized website performance and ensured cross-browser compatibility',
-        'Implemented interactive features and dynamic content management',
-        'Contributed to open-source projects and community development initiatives'
-      ],
-      skills: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Responsive Design', 'Git'],
-      impact: 'Improved website performance by 40% and enhanced user experience'
-    }
   ];
 
   return (
-    <section id="experience" className="py-20" style={{backgroundColor: '#e0f2fe'}}>
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Work Experience
-            </h2>
-            <div className="w-20 h-1 bg-blue-600 mx-auto rounded-full"></div>
-          </div>
+    <section id="experience" className="section-padding bg-[#f2f2f2]">
+      <div className="container mx-auto max-w-6xl">
+        <div className="text-center mb-14">
+          <p className="text-sm uppercase tracking-[0.35em] text-teal-700 font-semibold">Internship</p>
+          <div className="mt-3 h-px w-40 bg-teal-200 mx-auto" />
+        </div>
 
-          {/* Experience Cards */}
-          <div className="space-y-8">
-            {experiences.map((exp, index) => (
-              <div key={index} className="bg-white rounded-lg shadow-md p-8 hover:shadow-lg transition-shadow duration-300">
-                <div className="flex flex-col lg:flex-row lg:items-start space-y-6 lg:space-y-0 lg:space-x-8">
-                  {/* Duration */}
-                  <div className="lg:shrink-0">
-                    <div className="text-center lg:text-left space-y-3">
-                      <div className="bg-gray-100 px-4 py-2 rounded-lg inline-block">
-                        <span className="font-semibold text-gray-700">{exp.duration}</span>
+        <div className="relative">
+          <div className="absolute left-1/2 top-0 h-full w-[3px] -translate-x-1/2 bg-slate-900/80 z-0" />
+
+          <div className="space-y-14 relative z-10">
+            {experiences.map((exp, index) => {
+              const isLeft = index % 2 === 0;
+              const pointerClass = isLeft
+                ? "before:content-[''] before:absolute before:top-8 before:-right-3 before:border-y-[10px] before:border-y-transparent before:border-l-[12px] before:border-l-white"
+                : "before:content-[''] before:absolute before:top-8 before:-left-3 before:border-y-[10px] before:border-y-transparent before:border-r-[12px] before:border-r-white";
+              return (
+                <div key={exp.title} className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6">
+                  <div className="order-2 md:order-1 md:pr-12">
+                    {isLeft && (
+                      <div className={`relative bg-white border border-slate-200 rounded-xl shadow-[0_12px_24px_rgba(0,0,0,0.08)] p-6 max-w-[520px] ml-auto ${pointerClass}`}>
+                        <h3 className="text-lg font-semibold text-teal-700">{exp.title}</h3>
+                        <p className="mt-1 text-sm text-slate-600">{exp.company}</p>
+                        <p className="mt-3 text-sm text-slate-900 leading-relaxed">{exp.description}</p>
                       </div>
-                      <div>
-                        <span className="inline-block px-4 py-2 bg-blue-600 text-white rounded-lg font-medium">
-                          {exp.type}
-                        </span>
-                      </div>
-                    </div>
+                    )}
                   </div>
 
-                  {/* Experience Details */}
-                  <div className="flex-1">
-                    <div className="mb-6">
-                      <h3 className="text-2xl font-bold mb-2 text-gray-900">
-                        {exp.title}
-                      </h3>
-                      <p className="text-xl font-semibold text-gray-800 mb-3">{exp.company}</p>
-                      <div className="flex items-center space-x-4 mb-2">
-                        <span className="text-gray-600 text-sm">{exp.location}</span>
-                      </div>
-                      <div className="inline-block px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">
-                        {exp.impact}
-                      </div>
+                  <div className="order-1 md:order-2 flex items-center gap-4 justify-center">
+                    {isLeft && <span className="text-xs font-semibold text-slate-700 tracking-wide">{exp.year}</span>}
+                    <div className="h-14 w-14 rounded-full bg-teal-600 border-4 border-white shadow-[0_8px_18px_rgba(0,0,0,0.12)] flex items-center justify-center">
+                      <Briefcase className="h-6 w-6 text-white" />
                     </div>
-                    {/* Achievements */}
-                    <div className="space-y-3 mb-6">
-                      {exp.achievements.map((achievement, achIndex) => (
-                        <div key={achIndex} className="flex items-start space-x-3">
-                          <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
-                          <p className="text-gray-700 leading-relaxed">
-                            {achievement}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
+                    {!isLeft && <span className="text-xs font-semibold text-slate-700 tracking-wide">{exp.year}</span>}
+                  </div>
 
-                    {/* Skills Tags */}
-                    <div className="flex flex-wrap gap-2">
-                      {exp.skills.map((skill, skillIndex) => (
-                        <span
-                          key={skillIndex}
-                          className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-200 transition-colors duration-200"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="order-3 md:order-3 md:pl-12">
+                    {!isLeft && (
+                      <div className={`relative bg-white border border-slate-200 rounded-xl shadow-[0_12px_24px_rgba(0,0,0,0.08)] p-6 max-w-[520px] mr-auto ${pointerClass}`}>
+                        <h3 className="text-lg font-semibold text-teal-700">{exp.title}</h3>
+                        <p className="mt-1 text-sm text-slate-600">{exp.company}</p>
+                        <p className="mt-3 text-sm text-slate-900 leading-relaxed">{exp.description}</p>
+                      </div>
+                    )}
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
